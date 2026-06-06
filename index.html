@@ -1,0 +1,276 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portafolio Principal — Caleb Ivan González Hernández</title>
+    <meta name="description" content="Portafolio de proyectos multimedia de Caleb Ivan 4B - Programación Web 2026">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Special+Elite&family=Share+Tech+Mono&family=Creepster&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="y2k-theme.css">
+    <style>
+        /* ---- HERO SECTION ---- */
+        .sk8-hero {
+            text-align: center;
+            padding: 80px 20px 50px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(139,0,0,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse at 80% 80%, rgba(90,0,110,0.10) 0%, transparent 55%);
+            border-bottom: 1px solid rgba(139,0,0,0.25);
+            position: relative;
+        }
+        .sk8-hero::before {
+            content: "";
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+        }
+        .portfolio-title {
+            font-family: var(--font-impact);
+            font-size: 5rem;
+            color: var(--white-smoke);
+            text-shadow:
+                4px 4px 0px #000,
+                -2px -2px 0 #000,
+                0 0 30px rgba(139,0,0,0.4);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .portfolio-sub {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--ash);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        .badge-semestre {
+            display: inline-block;
+            background: #1a0505;
+            color: var(--bone);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 5px 14px;
+            border: 1px solid var(--blood-red);
+            box-shadow: 3px 3px 0 #000;
+            transform: rotate(-1deg);
+            margin-top: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        /* ---- PROJECT ICON ---- */
+        .project-icon {
+            font-size: 2.8rem;
+            margin-bottom: 14px;
+            display: inline-block;
+            filter: grayscale(0.3);
+            transition: filter 0.3s;
+        }
+        .sk8-card:hover .project-icon {
+            filter: grayscale(0) drop-shadow(0 0 8px rgba(204,17,17,0.5));
+        }
+        /* ---- SECTION DIVIDER ---- */
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            text-align: center;
+            margin: 50px 0 8px;
+        }
+        /* Ticker */
+        .ticker-wrap {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SCROLLING TICKER -->
+<div class="grunge-marquee-wrap ticker-wrap">
+    <span class="grunge-marquee">
+        ★ CALEB IVAN - 4B VESPERTINO ★ PORTAFOLIO WEB 2026 ★ PROGRAMACIÓN MULTIMEDIA ★ FNAF DATABASE ★ WAR THUNDER EXPLORER ★ POKÉDEX ★ TANQUES SOVIÉTICOS WW2 ★ GITHUB PAGES READY ★ BASES DE DATOS JS+JSON ★
+    </span>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">&#9760; CALEB IVAN.</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            style="border-color: var(--blood-red); color: var(--bone);">
+      <span style="font-size:1.4rem; line-height:1;">&#9776;</span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+
+        <!-- UNIDAD 1 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">&#128193; Unidad 1</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">&#128126; FNAF Animatronics</a></li>
+            <li><hr class="dropdown-divider" style="border-color: rgba(139,0,0,0.3)"></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="formulario_bandas.html">&#10133; Agregar Animatrónico</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">&#128190; Captura de Datos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">&#128203; Meter Datos Hub</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">&#128065; Mostrar Datos</a></li>
+          </ul>
+        </li>
+
+        <!-- UNIDAD 2 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">&#128193; Unidad 2</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">&#129464; Superhéroes</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">&#127916; Cine Relacionales</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="form.html">&#128668; Tanques Soviéticos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="insertardatos.html">&#10133; Insertar Datos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">&#127380; Catálogo de Tanques</a></li>
+          </ul>
+        </li>
+
+        <!-- UNIDAD 3 -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">&#128193; Unidad 3</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="cine.html">&#127909; Películas API</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="pokedext.html">&#128302; Pokédex</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="warthunder.html">&#9992; War Thunder</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="sk8-hero">
+    <div class="mb-3">
+        <span class="sk8-sticker">DARK WEB PORTFOLIO</span>
+        <span class="sk8-sticker purple">2000s STYLE</span>
+    </div>
+    <h1 class="portfolio-title" data-text="CALEB IVAN">CALEB IVAN</h1>
+    <p class="portfolio-sub">Programación &mdash; 4B Vespertino</p>
+    <span class="badge-semestre">PROYECTOS MULTIMEDIA // 2026</span>
+</div>
+
+<!-- PROJECTS GRID -->
+<div class="container my-5">
+    <div class="section-label">// COLECCIÓN DE PROYECTOS //</div>
+    <h2 class="sk8-title">PROYECTOS</h2>
+    <p class="sk8-subtitle">Sistemas interactivos y bases de datos en JS + JSON</p>
+
+    <div class="row mt-4">
+
+        <!-- FNAF -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="sk8-card">
+                <div class="project-icon">&#128126;</div>
+                <h3>FNAF Database</h3>
+                <p>Explorador del catálogo de animatrónicos de Five Nights at Freddy's, sus componentes y mecánicas.</p>
+                <div class="mb-2">
+                    <span class="sk8-sticker" style="transform:rotate(1deg); font-size:0.7rem;">UNIDAD 1</span>
+                </div>
+                <a href="relacionales03.html" class="sk8-btn pink w-100">Ver Proyecto</a>
+            </div>
+        </div>
+
+        <!-- Soviet Tanks -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="sk8-card">
+                <div class="project-icon">&#128668;</div>
+                <h3>Tanques Soviéticos</h3>
+                <p>Catálogo de vehículos blindados históricos de la URSS de la Segunda Guerra Mundial con filtros por categoría.</p>
+                <div class="mb-2">
+                    <span class="sk8-sticker" style="transform:rotate(-1deg); font-size:0.7rem;">UNIDAD 2</span>
+                </div>
+                <a href="tarjetas.html" class="sk8-btn w-100">Ver Catálogo</a>
+            </div>
+        </div>
+
+        <!-- Superheroes -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="sk8-card">
+                <div class="project-icon">&#129464;</div>
+                <h3>Superhéroes</h3>
+                <p>Base de datos interactiva con superhéroes, sus cómics de debut y habilidades. JS + JSON.</p>
+                <div class="mb-2">
+                    <span class="sk8-sticker cyan" style="transform:rotate(1deg); font-size:0.7rem;">UNIDAD 2</span>
+                </div>
+                <a href="relacionales01.html" class="sk8-btn cyan w-100">Ver Proyecto</a>
+            </div>
+        </div>
+
+        <!-- Cine -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="sk8-card">
+                <div class="project-icon">&#127916;</div>
+                <h3>Cine Relaciones</h3>
+                <p>Gestor de películas conectado con directores y el elenco de actores de manera interactiva.</p>
+                <div class="mb-2">
+                    <span class="sk8-sticker cyan" style="transform:rotate(-2deg); font-size:0.7rem;">UNIDAD 2</span>
+                </div>
+                <a href="relacionales02.html" class="sk8-btn w-100">Ver Proyecto</a>
+            </div>
+        </div>
+
+        <!-- Pokédex -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="sk8-card">
+                <div class="project-icon">&#128302;</div>
+                <h3>Pokédex</h3>
+                <p>Buscador de Pokémon conectado a PokeAPI. Sprites, estadísticas y gráficos con Chart.js.</p>
+                <div class="mb-2">
+                    <span class="sk8-sticker purple" style="transform:rotate(1deg); font-size:0.7rem;">UNIDAD 3</span>
+                </div>
+                <a href="pokedext.html" class="sk8-btn pink w-100">Ver Pokédex</a>
+            </div>
+        </div>
+
+        <!-- War Thunder -->
+        <div class="col-md-4 col-sm-6 mb-4">
+            <div class="sk8-card">
+                <div class="project-icon">&#9992;</div>
+                <h3>War Thunder</h3>
+                <p>Buscador de vehículos con comparaciones estadísticas visuales y gráficos con Chart.js.</p>
+                <div class="mb-2">
+                    <span class="sk8-sticker purple" style="transform:rotate(-1deg); font-size:0.7rem;">UNIDAD 3</span>
+                </div>
+                <a href="warthunder.html" class="sk8-btn cyan w-100">Ver Buscador</a>
+            </div>
+        </div>
+
+
+
+    <!-- Grunge divider -->
+    <hr class="grunge-divider">
+
+    <!-- Quick links row -->
+    <div class="section-label">// ACCESO RÁPIDO //</div>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3 mb-5">
+        <a href="insertardatos.html" class="sk8-btn cyan">&#10133; Insertar Datos</a>
+        <a href="mostrardatos.html" class="sk8-btn pink">&#128065; Ver Registros</a>
+        <a href="cine.html" class="sk8-btn">&#127909; Películas API</a>
+        <a href="meterdatos.html" class="sk8-btn">&#128203; Formularios Hub</a>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    &#9760; Caleb Ivan &mdash; 4B Vespertino &copy; 2026 &mdash; Portafolio Grunge Dark 2000s &mdash; JS + JSON + GitHub Pages
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="site-common.js"></script>
+</body>
+</html>

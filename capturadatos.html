@@ -1,0 +1,176 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Captura de Datos — Caleb Ivan González Hernández</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="y2k-theme.css">
+    <style>
+        .form-glow {
+            border-top: 3px solid var(--blood-bright) !important;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.25) !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">&#9760; CALEB IVAN.</a>
+    <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 1</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">👾 FNAF Animatronics</a></li>
+            <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.1)"></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="formulario_bandas.html">➕ Agregar Animatrónico</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">➕ Captura de Datos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">➕ Meter Datos Hub</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">👁️ Mostrar Datos</a></li>
+
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 2</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">🦸 Superhéroes</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">🎬 Cine Relacionales</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="form.html">🚜 Tanques Soviéticos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">🎴 Catálogo de Tanques</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 3</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item" href="cine.html">🎥 Películas API</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="pokedext.html">🔮 Pokédex</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="warthunder.html">✈️ War Thunder</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+    <h1 class="sk8-title">CAPTURA DE DATOS</h1>
+    <p class="sk8-subtitle text-center">Registrar Héroes y Cómics</p>
+
+    <div id="alert-container"></div>
+
+    <div class="sk8-card form-glow max-width-700 mx-auto" style="max-width: 700px;">
+        <form id="heroForm">
+            <div class="sk8-sticker cyan mb-3">DATOS DEL HEROE</div>
+            
+            <label class="sk8-label">Nombre del Personaje</label>
+            <input type="text" name="nombre" class="sk8-input" placeholder="Ej: Peter Parker" required>
+            
+            <label class="sk8-label">Alias o Nombre Heroico</label>
+            <input type="text" name="alias" class="sk8-input" placeholder="Ej: Spider-Man" required>
+            
+            <label class="sk8-label">Fecha de Creación/Debut</label>
+            <input type="date" name="fecha_creacion" class="sk8-input" required>
+            
+            <label class="sk8-label">Biografía o Descripción</label>
+            <textarea name="descripcion" class="sk8-input" rows="3" placeholder="Breve descripción del héroe..."></textarea>
+
+            <div class="sk8-sticker purple mb-3">CÓMICS DEBUT</div>
+            <p class="hint text-muted mb-2">Separados por comas. Ej: The Amazing Spider-Man #1, Civil War #1</p>
+            <input type="text" name="comics" class="sk8-input" placeholder="Ej: The Amazing Spider-Man #1, Avengers #4">
+
+            <div class="sk8-sticker pink mb-3">SUPERPODERES</div>
+            <p class="hint text-muted mb-2">Separados por comas. Ej: Fuerza Física, Trepar paredes</p>
+            <input type="text" name="superpoderes" class="sk8-input" placeholder="Ej: Sentido arácnido, Regeneración">
+
+            <button type="submit" class="sk8-btn cyan w-100 mt-3">💾 GUARDAR PERSONAJE</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &#9760; Caleb Ivan &mdash; 4B Vespertino &copy; 2026 &mdash; Skater Superhero Database.
+</footer>
+
+<script src="db-helper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById("heroForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        const fd = new FormData(e.target);
+        const nombre = fd.get("nombre").trim();
+        const alias = fd.get("alias").trim();
+        const fecha_creacion = fd.get("fecha_creacion");
+        const descripcion = fd.get("descripcion").trim();
+        const comics_raw = fd.get("comics").trim();
+        const superpoderes_raw = fd.get("superpoderes").trim();
+
+        if (!nombre || !alias) {
+            showAlert("Nombre y Alias son obligatorios.", "err");
+            return;
+        }
+
+        try {
+            // 1. Insert personaje
+            const heroRecord = await DbHelper.insertRecord('superheroes', 'data/superheroes.json', 'personajes', {
+                Nombre: nombre,
+                Alias: alias,
+                FechaDeCreacion: fecha_creacion,
+                Descripcion: descripcion
+            });
+            
+            // 2. Insert comics
+            if (comics_raw) {
+                const comics = comics_raw.split(",").map(c => c.trim()).filter(Boolean);
+                for (let comicTitle of comics) {
+                    await DbHelper.insertRecord('superheroes', 'data/superheroes.json', 'comics', {
+                        titulo: comicTitle
+                    });
+                }
+            }
+
+            // 3. Insert superpoderes
+            if (superpoderes_raw) {
+                const powers = superpoderes_raw.split(",").map(p => p.trim()).filter(Boolean);
+                for (let powerName of powers) {
+                    await DbHelper.insertRecord('superheroes', 'data/superheroes.json', 'superpoderes', {
+                        nombre: powerName
+                    });
+                }
+            }
+
+            showAlert(`✅ Personaje "${alias}" guardado correctamente. Redireccionando...`, "ok");
+            setTimeout(() => {
+                window.location.href = "relacionales01.html";
+            }, 1500);
+
+        } catch (error) {
+            console.error(error);
+            showAlert("Error al guardar el personaje.", "err");
+        }
+    });
+
+    function showAlert(msg, type) {
+        const container = document.getElementById("alert-container");
+        container.innerHTML = `
+            <div class="sk8-alert ${type === 'err' ? 'err' : ''} max-width-700 mx-auto" style="max-width:700px">
+                ${msg}
+            </div>
+        `;
+    }
+</script>
+<script src="site-common.js"></script>
+</body>
+</html>

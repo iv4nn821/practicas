@@ -1,0 +1,237 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cine Relacionales — Caleb Ivan González Hernández</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="y2k-theme.css">
+    <style>
+        .cine-glow {
+            border-top: 3px solid var(--blood-bright) !important;
+            box-shadow: 0 0 20px rgba(139,0,0,0.2), inset 0 0 10px rgba(139,0,0,0.1) !important;
+        }
+        .tab-content-cine {
+            background: rgba(10, 4, 10, 0.95);
+            padding: 25px;
+            border: 1px solid var(--blood-red);
+            border-top: none;
+        }
+        .badge-director {
+            background: rgba(139, 0, 0, 0.2);
+            color: var(--bone);
+            border: 1px solid var(--blood-red);
+            padding: 3px 8px;
+            font-size: 0.78rem;
+            font-family: var(--font-mono);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">&#9760; CALEB IVAN.</a>
+    <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 1</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">👾 FNAF Animatronics</a></li>
+            <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.1)"></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="formulario_bandas.html">➕ Agregar Animatrónico</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">➕ Captura de Datos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">➕ Meter Datos Hub</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">👁️ Mostrar Datos</a></li>
+
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 2</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">🦸 Superhéroes</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">🎬 Cine Relacionales</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="form.html">🚜 Tanques Soviéticos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">🎴 Catálogo de Tanques</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 3</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item" href="cine.html">🎥 Películas API</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="pokedext.html">🔮 Pokédex</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="warthunder.html">✈️ War Thunder</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+    <h1 class="sk8-title">SISTEMA DE CINE</h1>
+    <p class="sk8-subtitle text-center">Fichas técnicas de Películas, directores y elenco de actores</p>
+
+    <!-- Navigation Tabs -->
+    <div class="wrapper" style="width: 100%; margin: 30px auto;">
+        <ul class="nav nav-tabs sk8-tabs" id="cineTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#tab-peliculas">🎬 Películas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-directores">🎥 Directores</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-actores">🌟 Actores</a>
+            </li>
+        </ul>
+
+        <div class="tab-content tab-content-cine cine-glow">
+            
+            <!-- TAB 1: PELICULAS -->
+            <div class="tab-pane fade show active" id="tab-peliculas">
+                <div class="sk8-table-wrapper">
+                    <table class="sk8-table" id="table-peliculas">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título de la Película</th>
+                                <th>Año Lanzamiento</th>
+                                <th>Director</th>
+                                <th>Elenco de Actores</th>
+                                <th>Personajes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="text-center py-4">Iniciando proyector de celuloide...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: DIRECTORES -->
+            <div class="tab-pane fade" id="tab-directores">
+                <div class="sk8-table-wrapper">
+                    <table class="sk8-table" id="table-directores">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre del Director</th>
+                                <th>Películas en Catálogo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3" class="text-center py-4">Consultando registros del sindicato...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: ACTORES -->
+            <div class="tab-pane fade" id="tab-actores">
+                <div class="sk8-table-wrapper">
+                    <table class="sk8-table" id="table-actores">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre del Actor</th>
+                                <th>Películas</th>
+                                <th>Personajes Interpretados</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="text-center py-4">Escaneando alfombra roja...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    &#9760; Caleb Ivan &mdash; 4B Vespertino &copy; 2026 &mdash; Cinema Library.
+</footer>
+
+<script src="db-helper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const db = await DbHelper.getDatabase('cine', 'data/cine.json');
+        
+        // 1. Render Movies
+        const tbodyPeli = document.querySelector("#table-peliculas tbody");
+        tbodyPeli.innerHTML = "";
+        if (db.peliculas && db.peliculas.length > 0) {
+            db.peliculas.forEach(p => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${p.PeliculaID}</td>
+                    <td><strong class="text-white">${p.Titulo}</strong></td>
+                    <td>${p.AnioLanzamiento || '—'}</td>
+                    <td>${p.Director || '—'}</td>
+                    <td><span class="badge-director">${p.Actores || '—'}</span></td>
+                    <td>${p.Personajes || '—'}</td>
+                `;
+                tbodyPeli.appendChild(tr);
+            });
+        } else {
+            tbodyPeli.innerHTML = `<tr><td colspan="6" class="text-center">No hay películas registradas.</td></tr>`;
+        }
+
+        // 2. Render Directors
+        const tbodyDir = document.querySelector("#table-directores tbody");
+        tbodyDir.innerHTML = "";
+        if (db.directores && db.directores.length > 0) {
+            db.directores.forEach(d => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${d.DirectorID}</td>
+                    <td><strong class="text-white">${d.Nombre}</strong></td>
+                    <td>${d.Peliculas || '—'}</td>
+                `;
+                tbodyDir.appendChild(tr);
+            });
+        } else {
+            tbodyDir.innerHTML = `<tr><td colspan="3" class="text-center">No hay directores registrados.</td></tr>`;
+        }
+
+        // 3. Render Actors
+        const tbodyAct = document.querySelector("#table-actores tbody");
+        tbodyAct.innerHTML = "";
+        if (db.actores && db.actores.length > 0) {
+            db.actores.forEach(a => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${a.ActorID}</td>
+                    <td><strong class="text-white">${a.Nombre}</strong></td>
+                    <td>${a.Peliculas || '—'}</td>
+                    <td><span class="badge-director">${a.Personajes || '—'}</span></td>
+                `;
+                tbodyAct.appendChild(tr);
+            });
+        } else {
+            tbodyAct.innerHTML = `<tr><td colspan="4" class="text-center">No hay actores registrados.</td></tr>`;
+        }
+    });
+</script>
+<script src="site-common.js"></script>
+</body>
+</html>

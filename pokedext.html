@@ -1,0 +1,528 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokéDex SK8 — Caleb Ivan González Hernández</title>
+  <meta name="description" content="Explorador de Pokémon estilo Y2K-Skater con estadísticas y gráficas de Caleb Ivan-4B.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="y2k-theme.css">
+  <style>
+    /* ---- Pokédex specific overrides ---- */
+    .poke-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Screen header */
+    .poke-header-wrap {
+      text-align: center;
+      padding: 30px 0 10px;
+      position: relative;
+    }
+
+    .poke-badge {
+      display: inline-block;
+      background: var(--neon-yellow);
+      color: #000;
+      font-family: var(--font-graffiti);
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      transform: rotate(-2deg);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    /* Search bar area */
+    .poke-search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 30px 0 20px;
+    }
+
+    .poke-search-row input {
+      flex: 1;
+      background: rgba(0,0,0,0.75);
+      border: 2px solid var(--neon-yellow);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      padding: 12px 18px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .poke-search-row input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+    }
+
+    .poke-search-row input::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+
+    .poke-search-btn {
+      background: var(--neon-yellow);
+      color: #000;
+      border: none;
+      font-family: var(--font-graffiti);
+      font-size: 1.2rem;
+      padding: 12px 28px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      box-shadow: 4px 4px 0 #000;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .poke-search-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 4px 7px 0 #000;
+    }
+
+    .poke-search-btn:active {
+      transform: translateY(1px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    /* Random pokemon button */
+    .poke-random-btn {
+      background: transparent;
+      color: var(--neon-purple);
+      border: 2px solid var(--neon-purple);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      margin-top: 8px;
+    }
+
+    .poke-random-btn:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 12px var(--neon-purple);
+    }
+
+    /* Main result card: image + info side by side */
+    .poke-result-card {
+      display: none;
+      background: rgba(12, 12, 20, 0.92);
+      border: 2px solid var(--neon-yellow);
+      box-shadow: 6px 6px 0 var(--neon-yellow);
+      padding: 28px;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    .poke-result-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--neon-yellow), var(--neon-green), var(--neon-cyan));
+    }
+
+    .poke-result-card.visible { display: block; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Image box */
+    .poke-img-box {
+      text-align: center;
+      position: relative;
+    }
+
+    #pokeImg {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 20px var(--neon-yellow));
+      transition: filter 0.3s;
+    }
+
+    #pokeImg:hover {
+      filter: drop-shadow(0 0 35px var(--neon-cyan));
+    }
+
+    .poke-img-label {
+      font-family: var(--font-graffiti);
+      color: var(--neon-yellow);
+      font-size: 0.9rem;
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
+
+    /* Info box */
+    .poke-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      margin-top: 10px;
+    }
+
+    .poke-stat-row {
+      padding: 8px 12px;
+      border-left: 3px solid var(--neon-yellow);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+
+    .poke-stat-row .stat-label {
+      color: var(--neon-pink);
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+    }
+
+    .poke-stat-row .stat-value {
+      color: #fff;
+      font-size: 1rem;
+      text-transform: capitalize;
+    }
+
+    /* Type badges */
+    .type-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid;
+      margin: 2px;
+    }
+
+    .type-fire    { color: #ff6b35; border-color: #ff6b35; background: rgba(255,107,53,0.15); }
+    .type-water   { color: #00bfff; border-color: #00bfff; background: rgba(0,191,255,0.15); }
+    .type-grass   { color: var(--neon-green); border-color: var(--neon-green); background: rgba(57,255,20,0.1); }
+    .type-electric{ color: var(--neon-yellow); border-color: var(--neon-yellow); background: rgba(255,251,0,0.1); }
+    .type-psychic { color: var(--neon-pink); border-color: var(--neon-pink); background: rgba(255,0,127,0.1); }
+    .type-ghost   { color: var(--neon-purple); border-color: var(--neon-purple); background: rgba(181,0,255,0.1); }
+    .type-dragon  { color: var(--neon-cyan); border-color: var(--neon-cyan); background: rgba(0,243,255,0.1); }
+    .type-normal  { color: #ccc; border-color: #ccc; background: rgba(200,200,200,0.1); }
+    .type-default { color: var(--text-muted); border-color: var(--text-muted); background: rgba(156,163,175,0.1); }
+
+    /* Moves list */
+    .moves-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .move-chip {
+      padding: 6px 10px;
+      background: rgba(181, 0, 255, 0.15);
+      border: 1px dashed var(--neon-purple);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-main);
+      text-transform: capitalize;
+      letter-spacing: 0.5px;
+    }
+
+    /* Chart section */
+    .poke-chart-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px dashed rgba(181, 0, 255, 0.3);
+    }
+
+    .poke-chart-title {
+      font-family: var(--font-tech);
+      color: var(--neon-yellow);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 8px var(--neon-yellow);
+    }
+
+    .chart-wrapper {
+      position: relative;
+      max-height: 280px;
+    }
+
+    /* Error / Loading states */
+    .poke-error {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      margin-top: 20px;
+      border: 2px solid var(--neon-pink);
+      background: rgba(255, 0, 127, 0.08);
+      font-family: var(--font-mono);
+      color: var(--neon-pink);
+      text-shadow: 0 0 8px var(--neon-pink);
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .poke-error.visible { display: block; }
+
+    .poke-error-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* Loading spinner */
+    .poke-loading {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      color: var(--neon-yellow);
+      font-family: var(--font-tech);
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .poke-loading.visible { display: block; }
+
+    .poke-spinner {
+      width: 50px; height: 50px;
+      border: 4px solid rgba(255, 251, 0, 0.2);
+      border-top-color: var(--neon-yellow);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Masthead trainer image box */
+    .trainer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0;
+    }
+
+    .trainer-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border: 3px solid var(--neon-yellow);
+      box-shadow: 0 0 20px rgba(255, 251, 0, 0.4), 6px 6px 0 #000;
+      image-rendering: auto;
+    }
+
+    .trainer-name {
+      font-family: var(--font-graffiti);
+      color: var(--neon-yellow);
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 0 #000, 0 0 10px rgba(255,251,0,0.5);
+    }
+
+    .poke-id-badge {
+      display: inline-block;
+      background: #000;
+      color: var(--neon-green);
+      border: 2px solid var(--neon-green);
+      font-family: var(--font-tech);
+      font-size: 1.2rem;
+      padding: 4px 16px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px var(--neon-green);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="index.html">☠ CALEB IVAN-4B</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span style="color:var(--neon-cyan); font-size:1.5rem;">☰</span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">UNIDAD 1</a>
+            <ul class="dropdown-menu dropdown-menu-custom">
+              <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">☠ FNAF DB</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">⚡ Captura Datos</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">🗂 Meter Datos</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">📋 Mostrar Datos</a></li>
+
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">UNIDAD 2</a>
+            <ul class="dropdown-menu dropdown-menu-custom">
+              <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">🦸 Superheroes</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">🎬 Cine DB</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="form.html">🪖 Tanques</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="insertardatos.html">➕ Insertar Datos</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">🎴 Tarjetas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">UNIDAD 3</a>
+            <ul class="dropdown-menu dropdown-menu-custom">
+              <li><a class="dropdown-item dropdown-item-custom" href="cine.html">🎥 Cine Explorer</a></li>
+              <li><a class="dropdown-item dropdown-item-custom active-link" href="pokedext.html">🔴 PokéDex SK8</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="warthunder.html">🛡 War Thunder</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="poke-shell">
+
+    <!-- Header -->
+    <div class="poke-header-wrap">
+      <div class="poke-badge">★ Unidad 3 — API Explorer ★</div>
+      <h1 class="sk8-title" style="color: var(--neon-yellow);">PokéDex SK8</h1>
+      <p class="sk8-subtitle">Pokémon Stats Engine // Caleb Ivan-4B</p>
+    </div>
+
+    <!-- Trainer section -->
+    <div class="trainer-section">
+      <img src="pokemaster.jpg" alt="Maestro Pokémon Y2K-SK8" id="trainerImg" class="trainer-img">
+      <div class="trainer-name">⚡ MAESTRO CALEB ⚡</div>
+      <div class="poke-id-badge" id="pokeidBadge"># ---</div>
+    </div>
+
+    <!-- Search -->
+    <div class="poke-search-row">
+      <input
+        type="text"
+        id="pokeNameInput"
+        placeholder="Escribe el nombre o número de un Pokémon..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') fetchPokemon()"
+      >
+      <button class="poke-search-btn" onclick="fetchPokemon()" id="searchBtn">BUSCAR</button>
+    </div>
+    <div style="text-align:right;">
+      <button class="poke-random-btn" onclick="fetchRandom()">🎲 Aleatorio</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="poke-loading" id="pokeLoading">
+      <div class="poke-spinner"></div>
+      CARGANDO DATOS...
+    </div>
+
+    <!-- Error -->
+    <div class="poke-error" id="pokeError">
+      <div class="poke-error-icon">☠</div>
+      <strong>POKÉMON NO ENCONTRADO</strong><br>
+      <span style="font-size:0.85rem; opacity:0.7;">Verifica el nombre o número e intenta de nuevo.</span>
+    </div>
+
+    <!-- Result Card -->
+    <div class="poke-result-card" id="pokeResultCard">
+
+      <div class="row g-4 align-items-start">
+
+        <!-- Image Column -->
+        <div class="col-md-4">
+          <div class="poke-img-box">
+            <img src="pokemaster.jpg" alt="Pokemon" id="pokeImg">
+            <div class="poke-img-label" id="pokeName">---</div>
+          </div>
+        </div>
+
+        <!-- Info Column -->
+        <div class="col-md-8">
+
+          <!-- Types -->
+          <div style="margin-bottom: 16px;" id="typeContainer"></div>
+
+          <!-- Stat Grid -->
+          <div class="poke-info-grid">
+            <div class="poke-stat-row">
+              <span class="stat-label">Altura</span>
+              <span class="stat-value" id="pokeHe">---</span>
+            </div>
+            <div class="poke-stat-row">
+              <span class="stat-label">Peso</span>
+              <span class="stat-value" id="pokeWe">---</span>
+            </div>
+            <div class="poke-stat-row">
+              <span class="stat-label">Habilidad</span>
+              <span class="stat-value" id="pokeitem">---</span>
+            </div>
+            <div class="poke-stat-row">
+              <span class="stat-label">Orden</span>
+              <span class="stat-value" id="pokeorder">---</span>
+            </div>
+          </div>
+
+          <!-- Moves -->
+          <div style="margin-top: 18px;">
+            <div style="font-family: var(--font-tech); color: var(--neon-pink); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Movimientos</div>
+            <div class="moves-grid">
+              <div class="move-chip" id="pokemove1">---</div>
+              <div class="move-chip" id="pokemove2">---</div>
+              <div class="move-chip" id="pokemove3">---</div>
+              <div class="move-chip" id="pokemove4">---</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Chart -->
+      <div class="poke-chart-section">
+        <div class="poke-chart-title">⚡ Estadísticas Base</div>
+        <div class="chart-wrapper">
+          <canvas id="miCanvas"></canvas>
+        </div>
+      </div>
+
+    </div><!-- end result card -->
+
+    <!-- Starter hint -->
+    <div style="text-align: center; margin-top: 40px; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.85rem;">
+      Prueba: <span style="color: var(--neon-yellow);">pikachu</span> · 
+      <span style="color: var(--neon-yellow);">charizard</span> · 
+      <span style="color: var(--neon-yellow);">mewtwo</span> · 
+      <span style="color: var(--neon-yellow);">gengar</span>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span style="color: var(--neon-yellow); font-family: var(--font-graffiti);">PokéDex SK8</span> — 
+    Datos: <a href="https://pokeapi.co" target="_blank" style="color: var(--neon-cyan);">PokeAPI.co</a> | 
+    Caleb Ivan-4B · 4to Semestre B · 2025
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="pokedext.js"></script>
+  <script src="site-common.js"></script>
+</body>
+</html>

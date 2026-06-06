@@ -1,0 +1,672 @@
+/* ==========================================================================
+   GRUNGE-DARK 2000s / MySpace Style — Caleb Ivan-4B
+   Dark, worn, grungy. Blood red + deep purple + static noise.
+   Inspired by 2003-2008 MySpace / Geocities / Neopets dark profiles.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Special+Elite&family=Share+Tech+Mono&family=Creepster&display=swap');
+
+:root {
+  /* Color palette — grunge dark */
+  --bg-void:        #050305;
+  --bg-dark:        #0d080d;
+  --bg-panel:       #110a11;
+  --bg-card:        #160d16;
+  --blood-red:      #8b0000;
+
+  /* === LEGACY ALIASES — maps old Y2K neon vars to grunge palette === */
+  /* Old pages use these; they now resolve to grunge-appropriate values */
+  --neon-green:     #2aff00;
+  --neon-cyan:      #00ccbb;
+  --neon-pink:      #cc1155;
+  --neon-purple:    #9b00cc;
+  --neon-yellow:    #ccaa00;
+  --neon-orange:    #cc4400;
+  --font-graffiti:  'Oswald', 'Impact', Arial, sans-serif;
+  --font-tech:      'Oswald', 'Impact', Arial, sans-serif;
+  --font-mono:      'Share Tech Mono', 'Courier New', monospace;
+  --blood-bright:   #cc1111;
+  --rust:           #7a3a00;
+  --deep-purple:    #2a0033;
+  --mid-purple:     #5c0075;
+  --dim-purple:     #3d0050;
+  --glow-purple:    #9b00cc;
+  --bone:           #c8bfa8;
+  --ash:            #8a8078;
+  --silver:         #b0a8b4;
+  --white-smoke:    #e8e0e8;
+  --toxic-green:    #2aff00;
+  --rust-orange:    #cc4400;
+
+  /* Fonts */
+  --font-impact:    'Oswald', 'Impact', Arial, sans-serif;
+  --font-grunge:    'Special Elite', 'Courier New', serif;
+  --font-mono:      'Share Tech Mono', 'Courier New', monospace;
+  --font-creep:     'Creepster', 'Impact', cursive;
+}
+
+/* ============================================================
+   BASE — dark, noisy, worn
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-void);
+  background-image:
+    /* subtle tiled noise dots */
+    radial-gradient(ellipse at 20% 50%, rgba(90, 0, 110, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 0, 0, 0.10) 0%, transparent 45%),
+    /* fine pixel grid — very subtle */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.012) 3px,
+      rgba(255,255,255,0.012) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.008) 3px,
+      rgba(255,255,255,0.008) 4px
+    );
+  background-attachment: fixed;
+  color: var(--bone);
+  font-family: var(--font-grunge);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- CRT Scanlines + vignette overlay ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background:
+    /* scanlines */
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0px,
+      rgba(0,0,0,0) 2px,
+      rgba(0,0,0,0.18) 2px,
+      rgba(0,0,0,0.18) 4px
+    );
+  opacity: 0.55;
+}
+
+/* Vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.65) 100%);
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-family: var(--font-impact);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white-smoke);
+}
+
+p, li, td, th, label, input, select, textarea {
+  font-family: var(--font-grunge);
+}
+
+a {
+  color: var(--blood-bright);
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+a:hover {
+  color: #ff4444;
+  text-shadow: 0 0 6px rgba(204, 17, 17, 0.7);
+}
+
+/* ============================================================
+   NAVBAR — dark bar, double border bottom
+   ============================================================ */
+.navbar-custom {
+  background: linear-gradient(180deg, #0a050a 0%, #110811 100%);
+  border-bottom: 1px solid var(--blood-red);
+  box-shadow:
+    0 1px 0 #3a003a,
+    0 3px 12px rgba(139, 0, 0, 0.4);
+  padding: 10px 0;
+  position: relative;
+}
+
+/* Top edge accent line */
+.navbar-custom::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blood-red), var(--glow-purple), var(--blood-red), transparent);
+}
+
+.navbar-custom .navbar-brand {
+  font-family: var(--font-impact);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--bone) !important;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000, 0 0 14px rgba(139,0,0,0.6);
+  transition: all 0.3s;
+}
+
+.navbar-custom .navbar-brand:hover {
+  color: #ff3333 !important;
+  text-shadow: 2px 2px 0 #000, 0 0 20px rgba(204,17,17,0.8);
+}
+
+.navbar-custom .nav-link {
+  font-family: var(--font-impact);
+  font-weight: 600;
+  color: var(--silver) !important;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px !important;
+  border: 1px solid transparent;
+  transition: all 0.25s;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link:focus {
+  color: var(--bone) !important;
+  border-color: var(--blood-red);
+  background: rgba(139,0,0,0.2);
+  text-shadow: 0 0 6px rgba(204,17,17,0.5);
+}
+
+/* Dropdown */
+.dropdown-menu-custom {
+  background: #0d070d !important;
+  border: 1px solid var(--blood-red) !important;
+  border-top: 2px solid var(--glow-purple) !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.8), 0 0 10px rgba(139,0,0,0.3) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 !important;
+  min-width: 200px;
+}
+
+.dropdown-item-custom {
+  font-family: var(--font-grunge);
+  font-size: 0.9rem;
+  color: var(--silver) !important;
+  padding: 8px 18px !important;
+  border-bottom: 1px solid rgba(139,0,0,0.15) !important;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.dropdown-item-custom:last-child {
+  border-bottom: none !important;
+}
+
+.dropdown-item-custom:hover {
+  background: rgba(139,0,0,0.25) !important;
+  color: #ff4444 !important;
+  padding-left: 26px !important;
+  border-left: 3px solid var(--blood-bright);
+}
+
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
+.sk8-title {
+  font-family: var(--font-impact);
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--white-smoke);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow:
+    3px 3px 0px #000,
+    -1px -1px 0 #000,
+    0 0 20px rgba(139,0,0,0.5);
+  margin-top: 45px;
+  margin-bottom: 6px;
+  position: relative;
+}
+
+/* Decorative line under title */
+.sk8-title::after {
+  content: "✦ ✦ ✦";
+  display: block;
+  font-size: 1rem;
+  color: var(--blood-red);
+  letter-spacing: 8px;
+  margin-top: 6px;
+  text-shadow: none;
+}
+
+.sk8-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+}
+
+/* ============================================================
+   CARDS — grunge panel boxes like MySpace modules
+   ============================================================ */
+.sk8-card {
+  background: var(--bg-card);
+  border: 1px solid var(--blood-red);
+  border-top: 3px solid var(--blood-red);
+  border-radius: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 4px 20px rgba(0,0,0,0.7),
+    0 0 8px rgba(139,0,0,0.2);
+  padding: 22px 20px;
+  margin-bottom: 24px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Inner glow on hover */
+.sk8-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(139,0,0,0.06) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sk8-card:hover::before { opacity: 1; }
+
+.sk8-card:hover {
+  border-color: var(--blood-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 6px 25px rgba(0,0,0,0.8),
+    0 0 18px rgba(204,17,17,0.25);
+  transform: translateY(-3px);
+}
+
+.sk8-card h3 {
+  font-family: var(--font-impact);
+  font-weight: 700;
+  color: var(--white-smoke);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-shadow: 1px 1px 0 #000, 0 0 8px rgba(139,0,0,0.4);
+}
+
+.sk8-card p {
+  color: var(--ash);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+   STICKERS / BADGES
+   ============================================================ */
+.sk8-sticker {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--blood-red);
+  color: var(--bone);
+  font-family: var(--font-impact);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid #ff4444;
+  box-shadow: 2px 2px 0 #000;
+  transform: rotate(-2deg);
+  margin: 3px;
+}
+
+.sk8-sticker.cyan {
+  background: #002a2a;
+  color: #00ddcc;
+  border-color: #00ddcc;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.sk8-sticker.purple {
+  background: var(--dim-purple);
+  color: #dd88ff;
+  border-color: #9b00cc;
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* ============================================================
+   BUTTONS — grunge raised style
+   ============================================================ */
+.sk8-btn {
+  display: inline-block;
+  font-family: var(--font-impact);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 9px 22px;
+  background: linear-gradient(180deg, #2a0a0a 0%, #1a0505 100%);
+  color: var(--bone);
+  border: 1px solid var(--blood-red);
+  border-bottom: 3px solid #5a0000;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.sk8-btn:hover {
+  background: linear-gradient(180deg, #4a0a0a 0%, #2a0505 100%);
+  color: #ff6666;
+  border-color: var(--blood-bright);
+  text-shadow: 0 0 8px rgba(255,100,100,0.5);
+  transform: translateY(-2px);
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.7), 0 0 10px rgba(139,0,0,0.3);
+}
+
+.sk8-btn:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.sk8-btn.pink {
+  background: linear-gradient(180deg, #1a0a0a 0%, #100505 100%);
+  border-color: #880033;
+  border-bottom-color: #440011;
+  color: #ff88aa;
+}
+.sk8-btn.pink:hover {
+  background: linear-gradient(180deg, #3a0a1a 0%, #220510 100%);
+  color: #ffaacc;
+  border-color: #cc0044;
+  text-shadow: 0 0 8px rgba(255,100,150,0.5);
+}
+
+.sk8-btn.cyan {
+  background: linear-gradient(180deg, #001a1a 0%, #001010 100%);
+  border-color: #006655;
+  border-bottom-color: #003322;
+  color: #44ddcc;
+}
+.sk8-btn.cyan:hover {
+  background: linear-gradient(180deg, #002a2a 0%, #001a1a 100%);
+  color: #66ffee;
+  border-color: #009988;
+  text-shadow: 0 0 8px rgba(50,220,200,0.5);
+}
+
+/* ============================================================
+   INPUTS & FORMS — grunge dark
+   ============================================================ */
+.sk8-input,
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  background: #0a0508;
+  border: 1px solid #3a1a3a;
+  border-bottom: 2px solid var(--blood-red);
+  border-radius: 0;
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  width: 100%;
+  margin-bottom: 16px;
+  outline: none;
+  transition: all 0.25s;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.sk8-input:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blood-bright);
+  border-bottom-color: #ff4444;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.5), 0 0 8px rgba(139,0,0,0.3);
+  color: var(--white-smoke);
+  background: #100508;
+}
+
+.sk8-label,
+label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+select option {
+  background: #0d0a0d;
+  color: var(--bone);
+}
+
+/* ============================================================
+   TABLES — dark grid, MySpace data table style
+   ============================================================ */
+.sk8-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--blood-red);
+  border-top: 3px solid var(--blood-red);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6), 0 0 6px rgba(139,0,0,0.2);
+  margin-bottom: 36px;
+}
+
+.sk8-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: #0a0508;
+}
+
+.sk8-table th {
+  background: linear-gradient(180deg, #1a0505 0%, #110303 100%);
+  color: var(--bone);
+  font-family: var(--font-impact);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--blood-red);
+  text-align: left;
+}
+
+.sk8-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(139,0,0,0.15);
+  color: var(--silver);
+  vertical-align: middle;
+}
+
+.sk8-table tr:nth-child(even) td {
+  background: rgba(255,255,255,0.02);
+}
+
+.sk8-table tr:hover td {
+  background: rgba(139,0,0,0.1);
+  color: var(--white-smoke);
+}
+
+/* ============================================================
+   ALERT / MESSAGES
+   ============================================================ */
+.sk8-alert {
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--toxic-green);
+  background: rgba(42,255,0,0.05);
+  color: #88ff66;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.sk8-alert.err {
+  border-left-color: var(--blood-bright);
+  background: rgba(139,0,0,0.1);
+  color: #ff7777;
+}
+
+/* ============================================================
+   TABS — grunge file-tab style
+   ============================================================ */
+.sk8-tabs {
+  border-bottom: 2px solid var(--blood-red);
+  margin-bottom: 0;
+}
+
+.sk8-tabs .nav-link {
+  font-family: var(--font-impact);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ash) !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  padding: 10px 18px;
+  margin-right: 3px;
+  background: rgba(255,255,255,0.02);
+  transition: all 0.2s;
+}
+
+.sk8-tabs .nav-link:hover {
+  background: rgba(139,0,0,0.15);
+  color: var(--bone) !important;
+  border-color: var(--blood-red) !important;
+  border-bottom: none !important;
+}
+
+.sk8-tabs .nav-link.active {
+  background: #0d0508 !important;
+  color: #ff6666 !important;
+  border-color: var(--blood-red) !important;
+  border-bottom: 2px solid #0d0508 !important;
+  margin-bottom: -2px;
+  text-shadow: 0 0 6px rgba(204,17,17,0.4);
+}
+
+/* ============================================================
+   MARQUEE SCROLLING TICKER
+   ============================================================ */
+.grunge-marquee-wrap {
+  background: #080308;
+  border-top: 1px solid var(--blood-red);
+  border-bottom: 1px solid var(--blood-red);
+  padding: 6px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.grunge-marquee {
+  display: inline-block;
+  animation: marqueeScroll 28s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ash);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding-left: 100%;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ============================================================
+   SCROLLBAR — dark red
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #080308; }
+::-webkit-scrollbar-thumb {
+  background: var(--blood-red);
+  border: 1px solid #000;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--blood-bright); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  text-align: center;
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #4a3a4a;
+  border-top: 1px solid rgba(139,0,0,0.3);
+  margin-top: 60px;
+  letter-spacing: 2px;
+}
+
+/* ============================================================
+   UTILITY — dividers, separators
+   ============================================================ */
+.grunge-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+  margin: 30px 0;
+}
+
+/* Glitch text effect for titles */
+@keyframes glitchShift {
+  0%, 100% { clip-path: inset(0 0 90% 0); transform: translate(-2px, 0); }
+  20%       { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0); }
+  40%       { clip-path: inset(60% 0 20% 0); transform: translate(0, 0); }
+  60%       { clip-path: inset(80% 0 5% 0);  transform: translate(-2px,0); }
+  80%       { clip-path: inset(10% 0 70% 0); transform: translate(2px, 0); }
+}
+
+.glitch-title {
+  position: relative;
+}
+
+.glitch-title::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #ff0000;
+  animation: glitchShift 4s infinite linear;
+  opacity: 0.6;
+}

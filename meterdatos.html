@@ -1,0 +1,132 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hub de Datos — Caleb Ivan González Hernández</title>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="y2k-theme.css">
+    <style>
+        .option-icon-large {
+            font-size: 3.5rem;
+            margin-right: 20px;
+            opacity: 0.85;
+        }
+        .hub-container {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">&#9760; CALEB IVAN.</a>
+    <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 1</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">👾 FNAF Animatronics</a></li>
+            <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.1)"></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="formulario_bandas.html">➕ Agregar Animatrónico</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">➕ Captura de Datos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">➕ Meter Datos Hub</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">👁️ Mostrar Datos</a></li>
+
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 2</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">🦸 Superhéroes</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">🎬 Cine Relacionales</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="form.html">🚜 Tanques Soviéticos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">🎴 Catálogo de Tanques</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 3</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item" href="cine.html">🎥 Películas API</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="pokedext.html">🔮 Pokédex</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="warthunder.html">✈️ War Thunder</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container hub-container">
+    <h1 class="sk8-title">METER DATOS HUB</h1>
+    <p class="sk8-subtitle text-center">Selecciona el formulario de ingreso de datos</p>
+
+    <!-- FNAF -->
+    <div class="sk8-card d-flex align-items-center">
+        <div class="option-icon-large">👾</div>
+        <div class="flex-grow-1">
+            <h3>Five Nights at Freddy's</h3>
+            <p class="text-muted mb-0">Agregar animatrónicos, debut de juegos, jumpscares y componentes de endosqueleto.</p>
+        </div>
+        <div>
+            <a href="formulario_bandas.html" class="sk8-btn pink">Ingresar ➔</a>
+        </div>
+    </div>
+
+    <!-- Superheroes -->
+    <div class="sk8-card d-flex align-items-center">
+        <div class="option-icon-large">🦸</div>
+        <div class="flex-grow-1">
+            <h3>Superhéroes</h3>
+            <p class="text-muted mb-0">Registrar nuevos personajes heroicos, sus cómics de debut y superpoderes asociados.</p>
+        </div>
+        <div>
+            <a href="capturadatos.html" class="sk8-btn cyan">Ingresar ➔</a>
+        </div>
+    </div>
+
+    <!-- WW2 Soviet Tanks -->
+    <div class="sk8-card d-flex align-items-center">
+        <div class="option-icon-large">🚜</div>
+        <div class="flex-grow-1">
+            <h3>Tanques Soviéticos</h3>
+            <p class="text-muted mb-0">Registrar tanques soviéticos de la WW2, diseñadores, fábricas y especificaciones técnicas.</p>
+        </div>
+        <div>
+            <a href="form.html" class="sk8-btn">Ingresar ➔</a>
+        </div>
+    </div>
+
+    <!-- Ironman Database (meterdatos) -->
+    <div class="sk8-card d-flex align-items-center">
+        <div class="option-icon-large">🦾</div>
+        <div class="flex-grow-1">
+            <h3>Ficha de Personajes (Base Ironman)</h3>
+            <p class="text-muted mb-0">Registrar fichas de personajes (datos reales, poderes, debilidades, biografía) en la base general.</p>
+        </div>
+        <div>
+            <a href="insertardatos.html" class="sk8-btn pink">Ingresar ➔</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &#9760; Caleb Ivan &mdash; 4B Vespertino &copy; 2026 &mdash; Central Data Hub.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="site-common.js"></script>
+</body>
+</html>

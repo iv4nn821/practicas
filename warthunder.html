@@ -1,0 +1,863 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>War Thunder SK8 — Caleb Ivan González Hernández</title>
+  <meta name="description" content="Explorador de vehículos de War Thunder estilo Y2K-Skater con estadísticas y gráficas. Caleb Ivan-4B.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Permanent+Marker&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="y2k-theme.css">
+  <style>
+    /* ---- War Thunder specific styles ---- */
+    :root {
+      --wt-gold:   #c8a84b;
+      --wt-red:    #c82b2b;
+      --wt-dark:   #0a0c09;
+      --wt-steel:  #3a4a3a;
+    }
+
+    body {
+      /* Override base grid to a darker military tone */
+      background-image:
+        linear-gradient(rgba(200, 168, 75, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 168, 75, 0.04) 1px, transparent 1px);
+    }
+
+    .wt-shell {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Header */
+    .wt-badge {
+      display: inline-block;
+      background: var(--wt-gold);
+      color: #000;
+      font-family: var(--font-graffiti);
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      transform: rotate(-1.5deg);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .wt-title {
+      font-family: var(--font-graffiti);
+      font-size: 3.5rem;
+      text-align: center;
+      color: var(--wt-gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow:
+        3px 3px 0px #000,
+        0 0 15px rgba(200, 168, 75, 0.6),
+        0 0 35px rgba(200, 168, 75, 0.2);
+      margin-top: 40px;
+      margin-bottom: 5px;
+    }
+
+    .wt-subtitle {
+      font-family: var(--font-tech);
+      font-size: 1.1rem;
+      text-align: center;
+      color: var(--wt-red);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 8px var(--wt-red);
+    }
+
+    /* Search */
+    .wt-search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 20px 0 16px;
+    }
+
+    .wt-search-row input {
+      flex: 1;
+      background: rgba(0,0,0,0.78);
+      border: 2px solid var(--wt-gold);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      padding: 12px 18px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .wt-search-row input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0,243,255,0.35);
+    }
+
+    .wt-search-row input::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .wt-search-btn {
+      background: var(--wt-gold);
+      color: #000;
+      border: none;
+      font-family: var(--font-graffiti);
+      font-size: 1.1rem;
+      padding: 12px 26px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      box-shadow: 4px 4px 0 #000;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .wt-search-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 4px 7px 0 #000;
+    }
+
+    .wt-search-btn:active {
+      transform: translateY(1px);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    /* Nation / Category filters */
+    .wt-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .wt-filter-btn {
+      background: rgba(0,0,0,0.6);
+      border: 1px solid var(--wt-gold);
+      color: var(--wt-gold);
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .wt-filter-btn:hover,
+    .wt-filter-btn.active {
+      background: var(--wt-gold);
+      color: #000;
+    }
+
+    /* Loading */
+    .wt-loading {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      color: var(--wt-gold);
+      font-family: var(--font-tech);
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .wt-loading.visible { display: block; }
+
+    .wt-spinner {
+      width: 50px; height: 50px;
+      border: 4px solid rgba(200, 168, 75, 0.2);
+      border-top-color: var(--wt-gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error */
+    .wt-error {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      margin-top: 20px;
+      border: 2px solid var(--wt-red);
+      background: rgba(200, 43, 43, 0.08);
+      font-family: var(--font-mono);
+      color: var(--wt-red);
+      text-shadow: 0 0 8px var(--wt-red);
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .wt-error.visible { display: block; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Result card */
+    .wt-result-card {
+      display: none;
+      background: rgba(10, 12, 9, 0.95);
+      border: 2px solid var(--wt-gold);
+      box-shadow: 6px 6px 0 var(--wt-gold);
+      padding: 28px;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    .wt-result-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--wt-gold), var(--wt-red), var(--neon-green));
+    }
+
+    .wt-result-card.visible { display: block; }
+
+    /* Vehicle image */
+    .wt-vehicle-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(200,168,75,0.5));
+      transition: filter 0.3s;
+    }
+
+    .wt-vehicle-img:hover {
+      filter: drop-shadow(0 0 30px rgba(0,243,255,0.5));
+    }
+
+    .wt-vehicle-name {
+      font-family: var(--font-graffiti);
+      color: var(--wt-gold);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-top: 10px;
+      text-shadow: 2px 2px 0 #000, 0 0 10px rgba(200,168,75,0.5);
+      letter-spacing: 2px;
+    }
+
+    /* Nation / BR badge row */
+    .wt-meta-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .wt-badge-meta {
+      display: inline-block;
+      padding: 4px 14px;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid;
+    }
+
+    .wt-badge-meta.nation {
+      color: var(--wt-gold);
+      border-color: var(--wt-gold);
+      background: rgba(200, 168, 75, 0.12);
+    }
+
+    .wt-badge-meta.br {
+      color: var(--neon-green);
+      border-color: var(--neon-green);
+      background: rgba(57, 255, 20, 0.08);
+    }
+
+    .wt-badge-meta.type {
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      background: rgba(0, 243, 255, 0.08);
+    }
+
+    .wt-badge-meta.rank {
+      color: var(--wt-red);
+      border-color: var(--wt-red);
+      background: rgba(200, 43, 43, 0.12);
+    }
+
+    /* Spec grid */
+    .wt-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .wt-spec-item {
+      padding: 10px 14px;
+      border-left: 3px solid var(--wt-gold);
+      font-family: var(--font-mono);
+    }
+
+    .wt-spec-item .spec-label {
+      font-family: var(--font-tech);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--wt-red);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .wt-spec-item .spec-value {
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    /* Chart section */
+    .wt-chart-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px dashed rgba(200, 168, 75, 0.25);
+    }
+
+    .wt-chart-title {
+      font-family: var(--font-tech);
+      color: var(--wt-gold);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 8px rgba(200, 168, 75, 0.5);
+    }
+
+    .wt-chart-wrapper {
+      position: relative;
+      max-height: 280px;
+    }
+
+    /* Vehicle Catalog Quick-Browse */
+    .wt-catalog-section {
+      margin-top: 40px;
+    }
+
+    .wt-catalog-title {
+      font-family: var(--font-tech);
+      color: var(--wt-gold);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed rgba(200,168,75,0.3);
+      padding-bottom: 8px;
+    }
+
+    .wt-vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .wt-vehicle-chip {
+      background: rgba(10,12,9,0.85);
+      border: 1px solid rgba(200,168,75,0.35);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: var(--font-mono);
+    }
+
+    .wt-vehicle-chip:hover {
+      border-color: var(--wt-gold);
+      background: rgba(200, 168, 75, 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(200,168,75,0.2);
+    }
+
+    .wt-vehicle-chip .chip-name {
+      color: var(--wt-gold);
+      font-size: 0.9rem;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .wt-vehicle-chip .chip-br {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Description box */
+    .wt-description {
+      background: rgba(200, 168, 75, 0.05);
+      border: 1px dashed rgba(200, 168, 75, 0.3);
+      padding: 14px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="index.html">☠ CALEB IVAN-4B</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span style="color:var(--neon-cyan); font-size:1.5rem;">☰</span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">UNIDAD 1</a>
+            <ul class="dropdown-menu dropdown-menu-custom">
+              <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">☠ FNAF DB</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">⚡ Captura Datos</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">🗂 Meter Datos</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">📋 Mostrar Datos</a></li>
+
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">UNIDAD 2</a>
+            <ul class="dropdown-menu dropdown-menu-custom">
+              <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">🦸 Superheroes</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">🎬 Cine DB</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="form.html">🪖 Tanques</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="insertardatos.html">➕ Insertar Datos</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">🎴 Tarjetas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">UNIDAD 3</a>
+            <ul class="dropdown-menu dropdown-menu-custom">
+              <li><a class="dropdown-item dropdown-item-custom" href="cine.html">🎥 Cine Explorer</a></li>
+              <li><a class="dropdown-item dropdown-item-custom" href="pokedext.html">🔴 PokéDex SK8</a></li>
+              <li><a class="dropdown-item dropdown-item-custom active-link" href="warthunder.html">🛡 War Thunder</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="wt-shell">
+
+    <!-- Header -->
+    <div style="text-align:center; padding: 30px 0 10px;">
+      <div class="wt-badge">★ Unidad 3 — Vehicle Database ★</div>
+      <h1 class="wt-title">WAR THUNDER SK8</h1>
+      <p class="wt-subtitle">Vehicle Stats Engine // Caleb Ivan-4B</p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="wt-search-row">
+      <input
+        type="text"
+        id="wtSearchInput"
+        placeholder="Buscar vehículo (ej: T-34, Tiger I, M4 Sherman)..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') searchVehicle()"
+      >
+      <button class="wt-search-btn" onclick="searchVehicle()" id="wtSearchBtn">BUSCAR</button>
+    </div>
+
+    <!-- Nation filters -->
+    <div class="wt-filter-row" id="nationFilters">
+      <button class="wt-filter-btn active" onclick="filterByNation('all', this)">🌍 Todos</button>
+      <button class="wt-filter-btn" onclick="filterByNation('ussr', this)">🇷🇺 URSS</button>
+      <button class="wt-filter-btn" onclick="filterByNation('germany', this)">🇩🇪 Alemania</button>
+      <button class="wt-filter-btn" onclick="filterByNation('usa', this)">🇺🇸 EE.UU.</button>
+      <button class="wt-filter-btn" onclick="filterByNation('britain', this)">🇬🇧 Gran Bretaña</button>
+      <button class="wt-filter-btn" onclick="filterByNation('japan', this)">🇯🇵 Japón</button>
+    </div>
+
+    <!-- Loading -->
+    <div class="wt-loading" id="wtLoading">
+      <div class="wt-spinner"></div>
+      CARGANDO DATOS DEL VEHÍCULO...
+    </div>
+
+    <!-- Error -->
+    <div class="wt-error" id="wtError">
+      <div style="font-size:2.5rem; margin-bottom:10px;">⚠</div>
+      <strong>VEHÍCULO NO ENCONTRADO</strong><br>
+      <span style="font-size:0.85rem; opacity:0.7;">Verifica el nombre e intenta de nuevo. Usa el catálogo rápido debajo.</span>
+    </div>
+
+    <!-- Result Card -->
+    <div class="wt-result-card" id="wtResultCard">
+
+      <div class="row g-4">
+
+        <!-- Image + Name Column -->
+        <div class="col-lg-4">
+          <div style="text-align:center;">
+            <img src="" alt="War Thunder Vehicle" id="wtVehicleImg" class="wt-vehicle-img">
+            <div class="wt-vehicle-name" id="wtVehicleName">---</div>
+            <div class="wt-meta-row">
+              <span class="wt-badge-meta nation" id="wtNation">---</span>
+              <span class="wt-badge-meta type"   id="wtType">---</span>
+              <span class="wt-badge-meta br"     id="wtBR">BR ---</span>
+              <span class="wt-badge-meta rank"   id="wtRank">Rank ---</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spec Column -->
+        <div class="col-lg-8">
+          <div style="font-family: var(--font-tech); color: var(--wt-gold); font-size:0.8rem; text-transform:uppercase; letter-spacing:2px; margin-bottom:12px;">
+            ⚙ Especificaciones Técnicas
+          </div>
+          <div class="wt-spec-grid">
+            <div class="wt-spec-item">
+              <span class="spec-label">Cañón</span>
+              <span class="spec-value" id="wtGun">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Penetración (mm)</span>
+              <span class="spec-value" id="wtPen">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Velocidad (km/h)</span>
+              <span class="spec-value" id="wtSpeed">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Blindaje Frontal (mm)</span>
+              <span class="spec-value" id="wtArmor">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Tripulación</span>
+              <span class="spec-value" id="wtCrew">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Motor (HP)</span>
+              <span class="spec-value" id="wtEngine">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Peso (ton)</span>
+              <span class="spec-value" id="wtWeight">---</span>
+            </div>
+            <div class="wt-spec-item">
+              <span class="spec-label">Año</span>
+              <span class="spec-value" id="wtYear">---</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="wt-description" id="wtDesc">---</div>
+        </div>
+      </div>
+
+      <!-- Stats Chart -->
+      <div class="wt-chart-section">
+        <div class="wt-chart-title">📊 Combat Performance Index</div>
+        <div class="wt-chart-wrapper">
+          <canvas id="wtCanvas"></canvas>
+        </div>
+      </div>
+
+    </div><!-- end result card -->
+
+    <!-- Quick-browse catalog -->
+    <div class="wt-catalog-section">
+      <div class="wt-catalog-title">☰ Catálogo Rápido — Selecciona un vehículo</div>
+      <div class="wt-vehicle-grid" id="vehicleCatalogGrid"></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span style="color: var(--wt-gold); font-family: var(--font-graffiti);">War Thunder SK8</span> — 
+    Caleb Ivan-4B · 4to Semestre B · 2025 | Datos educativos basados en War Thunder
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  // ============================================================
+  //  War Thunder Vehicle Database (JSON-embedded)
+  //  Caleb Ivan-4B | 4to Semestre B | 2025
+  // ============================================================
+
+  const WT_VEHICLES = [
+    {
+      name: "T-34 (1942)",
+      nation: "URSS", type: "Tank Medio", br: "3.3", rank: "II",
+      gun: "76mm F-34", pen: "92", speed: "54", armor: "47",
+      crew: "4", engine: "500", weight: "28.5", year: "1942",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/T-34-1.jpg/640px-T-34-1.jpg",
+      desc: "El T-34 fue el tanque más producido de la URSS y uno de los más influyentes de la Segunda Guerra Mundial. Su inclinación de blindaje y motor diésel lo convirtieron en una revolución en diseño de tanques. Participó en Stalingrado, Kursk y Berlín.",
+      stats: { firepower: 72, mobility: 78, protection: 65, crew_skill: 70, repair: 85, economy: 90 },
+      nationKey: "ussr"
+    },
+    {
+      name: "IS-2 (1944)",
+      nation: "URSS", type: "Tank Pesado", br: "6.3", rank: "IV",
+      gun: "122mm D-25T", pen: "185", speed: "37", armor: "120",
+      crew: "4", engine: "520", weight: "46.3", year: "1944",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/IS-2_in_Kubinka.jpg/640px-IS-2_in_Kubinka.jpg",
+      desc: "El IS-2 (Iosif Stalin) fue el tanque pesado soviético más formidable de la guerra. Su cañón de 122mm podía destruir cualquier tanque alemán de la época. Temido en el frente del Este, fue clave en las ofensivas finales hacia Berlín.",
+      stats: { firepower: 96, mobility: 45, protection: 90, crew_skill: 65, repair: 60, economy: 55 },
+      nationKey: "ussr"
+    },
+    {
+      name: "KV-1 (L-11)",
+      nation: "URSS", type: "Tank Pesado", br: "4.0", rank: "II",
+      gun: "76mm L-11", pen: "66", speed: "35", armor: "75",
+      crew: "5", engine: "600", weight: "45", year: "1940",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/KV-1_in_Kubinka.jpg/640px-KV-1_in_Kubinka.jpg",
+      desc: "El KV-1 fue el tanque pesado soviético estándar al inicio de la guerra. En 1941, era prácticamente invulnerable al fuego alemán. Su blindaje grueso y armamento confiable lo convirtieron en el terror de las tropas del Eje en los primeros años del conflicto.",
+      stats: { firepower: 58, mobility: 40, protection: 85, crew_skill: 60, repair: 65, economy: 60 },
+      nationKey: "ussr"
+    },
+    {
+      name: "Tiger I (H)",
+      nation: "Alemania", type: "Tank Pesado", br: "5.7", rank: "III",
+      gun: "88mm KwK 36", pen: "165", speed: "40", armor: "102",
+      crew: "5", engine: "700", weight: "57", year: "1942",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Bundesarchiv_Bild_101I-299-1805-16%2C_Nordfrankreich%2C_Panzer_VI_%28Tiger_I%29.jpg/640px-Bundesarchiv_Bild_101I-299-1805-16%2C_Nordfrankreich%2C_Panzer_VI_%28Tiger_I%29.jpg",
+      desc: "El Tiger I fue el tanque pesado alemán más famoso de la guerra. Su cañón de 88mm y su blindaje de 102mm lo hicieron superior a casi cualquier carro aliado. Aunque caro y mecánicamente complejo, su poder de fuego era devastador.",
+      stats: { firepower: 90, mobility: 42, protection: 92, crew_skill: 80, repair: 40, economy: 35 },
+      nationKey: "germany"
+    },
+    {
+      name: "Panzer IV (J)",
+      nation: "Alemania", type: "Tank Medio", br: "4.3", rank: "III",
+      gun: "75mm KwK 40", pen: "115", speed: "38", armor: "80",
+      crew: "5", engine: "272", weight: "25.4", year: "1944",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Panzer_IV_Ausf_H_Bovington.jpg/640px-Panzer_IV_Ausf_H_Bovington.jpg",
+      desc: "El Panzer IV fue el caballo de batalla alemán de la guerra entera. Versátil, confiable y constantemente mejorado, su cañón largo de 75mm le permitía enfrentarse a casi cualquier carro aliado de su época. Fue producido en grandes cantidades.",
+      stats: { firepower: 82, mobility: 62, protection: 68, crew_skill: 75, repair: 70, economy: 65 },
+      nationKey: "germany"
+    },
+    {
+      name: "M4A1 Sherman",
+      nation: "EE.UU.", type: "Tank Medio", br: "3.7", rank: "II",
+      gun: "75mm M3", pen: "91", speed: "48", armor: "51",
+      crew: "5", engine: "400", weight: "30.3", year: "1942",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/M4A1_Sherman_tank_at_Fort_Knox.jpg/640px-M4A1_Sherman_tank_at_Fort_Knox.jpg",
+      desc: "El M4 Sherman fue el tanque estándar de EE.UU. y fue suministrado a todos los aliados. Aunque no era el más poderoso individualmente, su producción masiva y confiabilidad mecánica resultaron decisivas. Participó en todos los frentes occidentales.",
+      stats: { firepower: 65, mobility: 72, protection: 60, crew_skill: 78, repair: 88, economy: 88 },
+      nationKey: "usa"
+    },
+    {
+      name: "M26 Pershing",
+      nation: "EE.UU.", type: "Tank Pesado", br: "6.3", rank: "IV",
+      gun: "90mm M3", pen: "170", speed: "40", armor: "102",
+      crew: "5", engine: "500", weight: "41.7", year: "1945",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/M26_Pershing_Patton_Museum.jpg/640px-M26_Pershing_Patton_Museum.jpg",
+      desc: "El M26 Pershing fue la respuesta estadounidense al Tiger alemán. Con su cañón de 90mm y blindaje mejorado, finalmente puso a EE.UU. en par con los tanques pesados del Eje. Llegó tarde a la guerra, pero su diseño influyó en toda la posguerra.",
+      stats: { firepower: 88, mobility: 55, protection: 85, crew_skill: 80, repair: 60, economy: 58 },
+      nationKey: "usa"
+    },
+    {
+      name: "Churchill Mk.VII",
+      nation: "Gran Bretaña", type: "Tank Pesado", br: "4.7", rank: "III",
+      gun: "75mm OQF", pen: "91", speed: "20", armor: "152",
+      crew: "5", engine: "350", weight: "40.5", year: "1943",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Churchill_Mk_VII_in_Bovington.jpg/640px-Churchill_Mk_VII_in_Bovington.jpg",
+      desc: "El Churchill fue el tanque de infantería más pesadamente blindado del ejército británico. Su blindaje extraordinario de 152mm lo hacía casi invulnerable al frente, aunque su lentitud era legendaria. Excelente en defensa y en terreno difícil.",
+      stats: { firepower: 60, mobility: 25, protection: 96, crew_skill: 72, repair: 65, economy: 62 },
+      nationKey: "britain"
+    },
+    {
+      name: "Type 97 Chi-Ha",
+      nation: "Japón", type: "Tank Medio", br: "2.3", rank: "I",
+      gun: "57mm Type 97", pen: "55", speed: "38", armor: "25",
+      crew: "4", engine: "170", weight: "15.8", year: "1938",
+      img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Chi-Ha_at_the_Yasukuni_shrine.jpg/640px-Chi-Ha_at_the_Yasukuni_shrine.jpg",
+      desc: "El Type 97 Chi-Ha fue el tanque medio principal de Japón durante la Segunda Guerra Mundial. Diseñado para operaciones en Asia, era ágil pero vulnerable frente a los tanques aliados de mayor calibre. Fue el carro japonés más producido del conflicto.",
+      stats: { firepower: 48, mobility: 68, protection: 35, crew_skill: 65, repair: 78, economy: 80 },
+      nationKey: "japan"
+    },
+  ];
+
+  let wtChartInstance = null;
+  let currentFilter = 'all';
+  let filteredVehicles = [...WT_VEHICLES];
+
+  // ---- Build quick catalog ----
+  const buildCatalog = (vehicles) => {
+    const grid = document.getElementById('vehicleCatalogGrid');
+    grid.innerHTML = '';
+    vehicles.forEach(v => {
+      const chip = document.createElement('div');
+      chip.className = 'wt-vehicle-chip';
+      chip.innerHTML = `<span class="chip-name">${v.name}</span><span class="chip-br">${v.nation} · BR ${v.br}</span>`;
+      chip.onclick = () => loadVehicle(v);
+      grid.appendChild(chip);
+    });
+  };
+
+  // ---- Filter by nation ----
+  const filterByNation = (nation, btn) => {
+    currentFilter = nation;
+    document.querySelectorAll('.wt-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filteredVehicles = nation === 'all'
+      ? [...WT_VEHICLES]
+      : WT_VEHICLES.filter(v => v.nationKey === nation);
+    buildCatalog(filteredVehicles);
+  };
+
+  // ---- Search ----
+  const searchVehicle = () => {
+    const query = document.getElementById('wtSearchInput').value.trim().toLowerCase();
+    if (!query) return;
+
+    showWtLoading();
+
+    // Simulate async search (realistic delay)
+    setTimeout(() => {
+      const match = WT_VEHICLES.find(v =>
+        v.name.toLowerCase().includes(query) ||
+        v.nation.toLowerCase().includes(query) ||
+        v.gun.toLowerCase().includes(query) ||
+        v.type.toLowerCase().includes(query)
+      );
+
+      if (match) {
+        loadVehicle(match);
+      } else {
+        hideWtLoading();
+        showWtError();
+      }
+    }, 600);
+  };
+
+  // ---- Load vehicle into result card ----
+  const loadVehicle = (v) => {
+    hideWtLoading();
+    hideWtError();
+
+    // Update input
+    document.getElementById('wtSearchInput').value = v.name;
+
+    // Image
+    const img = document.getElementById('wtVehicleImg');
+    img.src = v.img;
+    img.onerror = () => { img.src = 'https://via.placeholder.com/400x200/0a0c09/c8a84b?text=' + encodeURIComponent(v.name); };
+
+    // Name & meta badges
+    document.getElementById('wtVehicleName').textContent = v.name;
+    document.getElementById('wtNation').textContent = v.nation;
+    document.getElementById('wtType').textContent = v.type;
+    document.getElementById('wtBR').textContent = 'BR ' + v.br;
+    document.getElementById('wtRank').textContent = 'Rank ' + v.rank;
+
+    // Specs
+    document.getElementById('wtGun').textContent    = v.gun;
+    document.getElementById('wtPen').textContent    = v.pen + ' mm';
+    document.getElementById('wtSpeed').textContent  = v.speed + ' km/h';
+    document.getElementById('wtArmor').textContent  = v.armor + ' mm';
+    document.getElementById('wtCrew').textContent   = v.crew + ' tripulantes';
+    document.getElementById('wtEngine').textContent = v.engine + ' HP';
+    document.getElementById('wtWeight').textContent = v.weight + ' t';
+    document.getElementById('wtYear').textContent   = v.year;
+    document.getElementById('wtDesc').textContent   = v.desc;
+
+    // Chart
+    renderWtChart(v);
+
+    // Show card
+    document.getElementById('wtResultCard').classList.add('visible');
+
+    // Scroll to card
+    document.getElementById('wtResultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // ---- Render Chart.js ----
+  const renderWtChart = (v) => {
+    const ctx = document.getElementById('wtCanvas').getContext('2d');
+    if (wtChartInstance) wtChartInstance.destroy();
+
+    const labels  = ['Potencia de Fuego', 'Movilidad', 'Protección', 'Tripulación', 'Reparabilidad', 'Economía'];
+    const values  = [v.stats.firepower, v.stats.mobility, v.stats.protection, v.stats.crew_skill, v.stats.repair, v.stats.economy];
+    const colors  = ['#c82b2b', '#39ff14', '#c8a84b', '#00f3ff', '#b500ff', '#ff007f'];
+
+    wtChartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: v.name + ' — Combat Index',
+          data: values,
+          backgroundColor: colors,
+          borderColor: colors,
+          borderWidth: 2,
+          borderRadius: 2,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: '#c8a84b',
+              font: { family: "'Orbitron', sans-serif", size: 11 }
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(10,12,9,0.97)',
+            borderColor: '#c8a84b',
+            borderWidth: 1,
+            titleColor: '#c8a84b',
+            bodyColor: '#f3f4f6',
+            titleFont: { family: "'Orbitron', sans-serif" },
+            bodyFont:  { family: "'Share Tech Mono', monospace" },
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#9ca3af', font: { family: "'Orbitron', sans-serif", size: 9 } },
+            grid:  { color: 'rgba(200, 168, 75, 0.08)' }
+          },
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { color: '#9ca3af', font: { family: "'Share Tech Mono', monospace", size: 10 } },
+            grid:  { color: 'rgba(200, 168, 75, 0.08)' }
+          }
+        }
+      }
+    });
+  };
+
+  // ---- UI Helpers ----
+  const showWtLoading = () => {
+    document.getElementById('wtLoading').classList.add('visible');
+    document.getElementById('wtResultCard').classList.remove('visible');
+    document.getElementById('wtError').classList.remove('visible');
+  };
+  const hideWtLoading = () => document.getElementById('wtLoading').classList.remove('visible');
+  const showWtError   = () => document.getElementById('wtError').classList.add('visible');
+  const hideWtError   = () => document.getElementById('wtError').classList.remove('visible');
+
+  // ---- Init ----
+  window.addEventListener('DOMContentLoaded', () => {
+    buildCatalog(WT_VEHICLES);
+    // Auto-load first vehicle as demo
+    loadVehicle(WT_VEHICLES[0]);
+  });
+  </script>
+
+<script src="site-common.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!-- ============================================================
+     Proyecto: Portafolio Web Multimedia
+     Autor: Caleb Ivan González Hernández
+     Grupo: 4B Vespertino | 2026
+     ============================================================ -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Insertar Datos — Caleb Ivan González Hernández</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="y2k-theme.css">
+    <style>
+        .form-glow {
+            border-top: 3px solid var(--blood-bright) !important;
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.25) !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">&#9760; CALEB IVAN.</a>
+    <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 1</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales03.html">👾 FNAF Animatronics</a></li>
+            <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.1)"></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="formulario_bandas.html">➕ Agregar Animatrónico</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="capturadatos.html">➕ Captura de Datos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="meterdatos.html">➕ Meter Datos Hub</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="mostrardatos.html">👁️ Mostrar Datos</a></li>
+
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 2</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales01.html">🦸 Superhéroes</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="relacionales02.html">🎬 Cine Relacionales</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="form.html">🚜 Tanques Soviéticos</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="tarjetas.html">🎴 Catálogo de Tanques</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">📂 Unidad 3</a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item" href="cine.html">🎥 Películas API</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="pokedext.html">🔮 Pokédex</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="warthunder.html">✈️ War Thunder</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+    <h1 class="sk8-title">FICHA DE PERSONAJE</h1>
+    <p class="sk8-subtitle text-center">Formulario de registro de personaje (Base Ironman)</p>
+
+    <div id="alert-container"></div>
+
+    <div class="sk8-card form-glow max-width-700 mx-auto" style="max-width: 700px;">
+        <form id="ironForm">
+            <div class="sk8-sticker pink mb-3">DATOS GENERALES</div>
+            
+            <label class="sk8-label">Nombre Real</label>
+            <input type="text" name="nombre_real" class="sk8-input" placeholder="Ej: Tony Stark" required>
+            
+            <label class="sk8-label">Nombre del Personaje / Alias</label>
+            <input type="text" name="personaje" class="sk8-input" placeholder="Ej: Iron Man" required>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label class="sk8-label">Altura</label>
+                    <input type="text" name="altura" class="sk8-input" placeholder="Ej: 1.85 m" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="sk8-label">Peso</label>
+                    <input type="text" name="peso" class="sk8-input" placeholder="Ej: 90 kg" required>
+                </div>
+            </div>
+
+            <label class="sk8-label">Sexo</label>
+            <input type="text" name="sexo" class="sk8-input" placeholder="Ej: Macho / Hembra" required>
+
+            <div class="sk8-sticker cyan mb-3">PODERES & DEBILIDADES</div>
+            
+            <label class="sk8-label">Superpoderes</label>
+            <input type="text" name="poderes" class="sk8-input" placeholder="Ej: Vuelo, Rayos repulsores, Inteligencia genio" required>
+            
+            <label class="sk8-label">Debilidades</label>
+            <input type="text" name="debilidades" class="sk8-input" placeholder="Ej: Dependencia del Reactor Arc, Ego" required>
+
+            <div class="sk8-sticker purple mb-3">HISTORIAL Y BIOGRAFÍA</div>
+            
+            <label class="sk8-label">Fecha de Creación</label>
+            <input type="date" name="creacion" class="sk8-input" required>
+            
+            <label class="sk8-label">Biografía</label>
+            <textarea name="biografia" class="sk8-input" rows="4" placeholder="Escribe aquí la historia o biografía corta del personaje..." required></textarea>
+
+            <button type="submit" class="sk8-btn pink w-100 mt-3">💾 GUARDAR PERSONAJE</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &#9760; Caleb Ivan &mdash; 4B Vespertino &copy; 2026 &mdash; Data Insertion System.
+</footer>
+
+<script src="db-helper.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById("ironForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        const fd = new FormData(e.target);
+        const nombre_real = fd.get("nombre_real").trim();
+        const personaje = fd.get("personaje").trim();
+        const altura = fd.get("altura").trim();
+        const peso = fd.get("peso").trim();
+        const sexo = fd.get("sexo").trim();
+        const poderes = fd.get("poderes").trim();
+        const debilidades = fd.get("debilidades").trim();
+        const creacion = fd.get("creacion");
+        const biografia = fd.get("biografia").trim();
+
+        if (!nombre_real || !personaje) {
+            showAlert("Nombre Real y Personaje son obligatorios.", "err");
+            return;
+        }
+
+        try {
+            await DbHelper.insertRecord('ironman', 'data/ironman.json', 'personajes', {
+                nombre_real: nombre_real,
+                personaje: personaje,
+                altura: altura,
+                peso: peso,
+                sexo: sexo,
+                poderes: poderes,
+                debilidades: debilidades,
+                creacion: creacion,
+                biografia: biografia
+            });
+
+            showAlert(`✅ Personaje "${personaje}" guardado correctamente. Redireccionando...`, "ok");
+            setTimeout(() => {
+                window.location.href = "mostrardatos.html";
+            }, 1500);
+
+        } catch (error) {
+            console.error(error);
+            showAlert("Error al intentar guardar el personaje.", "err");
+        }
+    });
+
+    function showAlert(msg, type) {
+        const container = document.getElementById("alert-container");
+        container.innerHTML = `
+            <div class="sk8-alert ${type === 'err' ? 'err' : ''} max-width-700 mx-auto" style="max-width:700px">
+                ${msg}
+            </div>
+        `;
+    }
+</script>
+<script src="site-common.js"></script>
+</body>
+</html>
